@@ -1,0 +1,29 @@
+# rodrigo9541 · 2026-08-05
+# Diario de bordo: empacotamento simples. pyspark e duckdb ficam como extras de
+# dev porque em prod cada projeto ja traz o seu. Aqui e so a biblioteca de padroes.
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patterns"
+version = "0.1.0"
+description = "Reusable PySpark and SQL data-engineering patterns (SCD2, dedup, windows, DQ)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pyspark==3.5.3", "duckdb", "pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
