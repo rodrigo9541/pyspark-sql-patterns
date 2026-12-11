@@ -1,0 +1,26 @@
+# rodrigo9541 · 2026-08-16
+# Diario de bordo: CI roda tudo: os padroes PySpark (precisa de Java) e os SQL no
+# DuckDB. Se um padrao quebrar, eu descubro aqui, nao no projeto do cliente.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest -q
