@@ -1,0 +1,9 @@
+# rodrigo9541 · 2026-08-05
+# Diario de bordo: o basico pra nao sujar o repo.
+__pycache__/
+*.egg-info/
+.venv/
+spark-warehouse/
+.pytest_cache/
+.ruff_cache/
+*.duckdb
